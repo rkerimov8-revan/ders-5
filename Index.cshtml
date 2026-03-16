@@ -1,0 +1,49 @@
+﻿<h1>To-Do List</h1>
+
+<div class="todo-container">
+
+    <input type="text" id="title" placeholder="Başlıq">
+
+    <input type="text" id="info" placeholder="Məlumat">
+
+    <button onclick="addTask()">Əlavə et</button>
+
+</div>
+
+
+<ul id="taskList"></ul>
+
+
+<script>
+
+function addTask(){
+
+let title=document.getElementById("title").value
+let info=document.getElementById("info").value
+
+if(title=="" || info=="")
+{
+alert("Zəhmət olmasa məlumatları doldurun")
+return
+}
+
+let li=document.createElement("li")
+
+li.innerHTML=
+"<strong>"+title+"</strong> - "+info+
+" <button onclick='deleteTask(this)'>Sil</button>"
+
+document.getElementById("taskList").appendChild(li)
+
+document.getElementById("title").value=""
+document.getElementById("info").value=""
+
+}
+
+function deleteTask(button){
+
+button.parentElement.remove()
+
+}
+
+</script>
